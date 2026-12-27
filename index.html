@@ -8,13 +8,336 @@
       name="description"
       content="Janus is a governance architecture for AI-assisted environments focused on evidence, auditability, human authority and deterministic reconstruction."
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --page: #141310;
+        --panel: #1c1a17;
+        --panel-hover: #24211d;
+        --text: #f8f1e8;
+        --muted: #bfb4a5;
+        --rule: #443a30;
+        --accent: #ffac68;
+        --focus: #ffd0a8;
+        font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+        background: var(--page);
+        color: var(--text);
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body { margin: 0; line-height: 1.55; }
+
+      .frame {
+        width: min(100% - clamp(2rem, 8vw, 8rem), 76rem);
+        margin-inline: auto;
+      }
+
+      a { color: inherit; }
+
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 5px;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 5rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .site-mark { display: block; width: 2.75rem; height: 2.12rem; }
+
+      .site-nav {
+        display: flex;
+        gap: clamp(1rem, 3vw, 2.25rem);
+        align-items: center;
+      }
+
+      .site-nav a, .site-footer a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--muted);
+        text-decoration-thickness: 1px;
+        text-underline-offset: .28em;
+      }
+
+      .site-nav a { font-size: .875rem; white-space: nowrap; }
+      .site-nav a:hover, .site-footer a:hover { color: var(--accent); }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.22fr) minmax(0, .9fr);
+        align-items: center;
+        column-gap: clamp(1.5rem, 5vw, 5.5rem);
+        padding-block: clamp(3.5rem, 7.25vw, 7rem) clamp(2.75rem, 5.3vw, 5.25rem);
+      }
+
+      .hero h1, h2, p { margin: 0; }
+
+      .hero h1 {
+        max-width: 8ch;
+        font-family: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+        font-size: clamp(4.25rem, 7.3vw, 7.1rem);
+        font-weight: 400;
+        letter-spacing: -.055em;
+        line-height: .88;
+      }
+
+      .hero-subtitle {
+        max-width: 26ch;
+        margin-top: 1.5rem;
+        color: var(--accent);
+        font-size: clamp(1.25rem, 2vw, 1.7rem);
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .hero-description {
+        max-width: 40ch;
+        margin-top: .95rem;
+        color: var(--muted);
+        font-size: clamp(.98rem, 1.4vw, 1.08rem);
+        line-height: 1.6;
+      }
+
+      .hero-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        padding: .65rem 1.05rem;
+        margin-top: 1.6rem;
+        border-radius: .25rem;
+        background: var(--accent);
+        color: #21180f;
+        font-size: .95rem;
+        font-weight: 750;
+        text-decoration: none;
+      }
+
+      .hero-link:hover { background: var(--focus); }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        aspect-ratio: 1.25;
+        isolation: isolate;
+      }
+
+      .hero-art::before, .hero-art::after {
+        position: absolute;
+        z-index: -1;
+        content: "";
+        pointer-events: none;
+      }
+
+      .hero-art::before {
+        inset: 0;
+        background: radial-gradient(ellipse, #422a1c 0%, #291e16 40%, transparent 73%);
+      }
+
+      .hero-art::after {
+        width: 76%;
+        aspect-ratio: 1;
+        border: 1px solid #684735;
+        border-radius: 50%;
+        box-shadow: 0 0 0 clamp(.65rem, 1.45vw, 1.35rem) #2c221a,
+                    0 0 0 calc(clamp(.65rem, 1.45vw, 1.35rem) + 1px) #49362b;
+      }
+
+      .hero-art svg {
+        display: block;
+        width: 60%;
+        height: auto;
+        filter: drop-shadow(0 .85rem 1rem #100c0880);
+      }
+
+      .releases, .explore { border-top: 1px solid var(--rule); }
+
+      .releases { padding-block: 1.45rem 1.35rem; }
+      .explore { padding-block: 2.4rem 2.75rem; }
+
+      h2 {
+        font-family: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+        font-size: clamp(1.75rem, 3vw, 2.45rem);
+        font-weight: 400;
+        letter-spacing: -.025em;
+        line-height: 1.15;
+      }
+
+      .release-list, .explore-list {
+        display: grid;
+        gap: .75rem;
+        margin: .9rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .release-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .explore-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+      .release-list > li, .explore-list > li { display: flex; min-width: 0; }
+
+      .release-card, .explore-card, .paper-link {
+        border: 1px solid var(--rule);
+        border-radius: .3rem;
+        background: var(--panel);
+        transition: background-color .15s ease, border-color .15s ease;
+        text-decoration: none;
+      }
+
+      .release-card, .explore-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: .8rem;
+        width: 100%;
+        padding: .9rem;
+        font-weight: 700;
+      }
+
+      .release-card {
+        align-items: center;
+        min-height: 3.5rem;
+        border-top-color: #a06036;
+        color: var(--text);
+        font-size: .94rem;
+      }
+
+      .release-card::after, .explore-card::after, .paper-link::after {
+        align-self: start;
+        width: .46rem;
+        height: .46rem;
+        margin: .51em .18em 0 .25em;
+        border-top: 2px solid var(--accent);
+        border-right: 2px solid var(--accent);
+        content: "";
+        transform: rotate(45deg);
+      }
+
+      .release-card:hover, .explore-card:hover, .paper-link:hover {
+        border-color: #b17b55;
+        background: var(--panel-hover);
+      }
+
+      .paper-link {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+        min-height: 44px;
+        margin-top: .75rem;
+        padding: .7rem .9rem;
+        color: var(--accent);
+        font-size: .9rem;
+        line-height: 1.35;
+      }
+
+      .explore-description {
+        margin-top: .45rem;
+        color: var(--muted);
+        font-size: .96rem;
+      }
+
+      .explore-list { margin-top: 1.15rem; }
+
+      .explore-card {
+        align-content: start;
+        min-height: 6.9rem;
+        padding: .95rem;
+        font-size: .94rem;
+        line-height: 1.35;
+      }
+
+      .card-description {
+        display: block;
+        margin-top: .32rem;
+        color: var(--muted);
+        font-size: .82rem;
+        font-weight: 400;
+        line-height: 1.48;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--rule);
+        padding-block: .85rem 1.4rem;
+        font-size: .88rem;
+      }
+
+      @media (max-width: 54rem) {
+        .explore-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 46rem) {
+        .hero {
+          grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+          column-gap: 1rem;
+          padding-block: clamp(2.9rem, 8vw, 4rem) 2.6rem;
+        }
+        .hero h1 { font-size: clamp(3.15rem, 8.3vw, 5.3rem); }
+        .hero-subtitle { margin-top: 1rem; }
+      }
+
+      @media (max-width: 34rem) {
+        .site-header { min-height: 4.3rem; }
+        .site-mark { width: 2.35rem; height: 1.8rem; }
+        .site-nav { gap: clamp(.85rem, 4.1vw, 1.3rem); }
+        .site-nav a { font-size: .8rem; }
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+          row-gap: 1.35rem;
+          padding-block: 2.15rem 1.75rem;
+        }
+        .hero-art {
+          grid-row: 1;
+          justify-self: end;
+          width: clamp(7.25rem, 36vw, 10rem);
+        }
+        .hero h1 { font-size: clamp(3.5rem, 13.1vw, 4.75rem); }
+        .hero-subtitle { margin-top: 1rem; max-width: 27ch; font-size: 1.18rem; }
+        .hero-description { margin-top: .8rem; }
+        .hero-link { margin-top: 1.05rem; }
+        .release-list { grid-template-columns: 1fr; gap: .45rem; }
+        .release-card { min-height: 3rem; padding: .55rem .85rem; }
+        .paper-link { margin-top: .5rem; }
+        .explore { padding-block: 1.75rem 2rem; }
+        .explore-card { min-height: 0; }
+      }
+      @media (max-width: 23rem) {
+        .hero h1 { font-size: 3.15rem; }
+        .explore-list { grid-template-columns: 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition: none; }
+      }
+    </style>
   </head>
   <body>
-    <main class="container">
-      <header class="hero" aria-label="Hero">
-        <svg
-          class="logo"
+    <header class="site-header frame">
+      <svg class="site-mark" viewBox="0 0 419.28 311.48" aria-hidden="true"><use href="#janus-mark"></use></svg>
+      <nav class="site-nav" aria-label="Project navigation">
+        <a href="https://docs.janusgovernance.org/roadmap.html">Project roadmap</a>
+        <a href="/devtools.html">Developer Tools</a>
+      </nav>
+    </header>
+    <main class="frame">
+      <section class="hero" aria-labelledby="site-title">
+        <div>
+          <h1 id="site-title">Janus Governance</h1>
+          <p class="hero-subtitle">Traceable governance for AI-assisted systems</p>
+          <p class="hero-description">Janus is a governance architecture for AI-assisted environments. Focused on evidence, auditability, human authority and deterministic reconstruction.</p>
+          <a class="hero-link" href="/what-is-janus.html">What is Janus →</a>
+        </div>
+        <div class="hero-art">
+          <svg
+          class="janus-logo"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 419.28 311.48"
           role="img"
@@ -31,7 +354,7 @@
               }
             </style>
           </defs>
-          <g>
+          <g id="janus-mark">
             <path
               class="cls-1"
               d="M159.25,167.34h40.95c.33,0,2.47,1.52,2.57,0-35.36-9.36-61.35-43.4-48.12-80.49,2.5-7,7.02-13.08,8.89-20.32,6.07-23.49-4.26-49.85-20.9-66.44-1.41,25.85-23.61,41.9-31.95,64.57-7.11,19.35-6.92,41.87,2.22,60.51,4.77,9.72,8.3,9.06,16.49,14.44,11.19,7.33,22.39,16.66,29.83,27.73ZM277.24.1c-1.33-.36-.96.31-1.31.72-15.76,18.4-25.67,41.6-19.49,66.18,1.9,7.56,6.46,13.55,8.93,20.85,10.7,31.54-6.45,59.86-34.13,74.43l-13.56,5.62,41.8-.86c8.95-10.05,18.19-19.22,29.5-26.63s14.53-6.1,20.21-20.46c8.83-22.34,6.11-46.25-5.49-66.97-4.25-7.59-10.14-14.04-14.66-21.43-5.73-9.38-10.72-20.46-11.79-31.45ZM205.52,57.53c-31.74,3.62-48.61,41.28-27.92,66.55,20.23,24.72,60.63,18.14,71.59-12,10.37-28.53-14.11-57.92-43.67-54.55ZM104.84,127.25c-3.64-8.47-6.85-17.27-7.47-26.61-.4-6.02.48-12.17.3-18.06-16.3-11.5-35.44-18.11-54.69-22.91-2.31,20.16,3.38,40.5,12.29,58.44,4.34.86,9.15.66,13.69,1.2,12.14,1.45,24.23,4.32,35.87,7.94ZM377.47,59.67c-19.54,4.36-39.07,10.88-55.26,22.91-.21,6.54.75,13.13.21,19.68-.72,8.61-3.97,17.16-7.37,24.99,11.23-3.76,22.82-6.75,34.65-8.01,2.57-.27,14-.35,14.89-1.14.44-.39,2.76-5.43,3.24-6.5,7.38-16.16,10.51-34.16,9.63-51.93ZM.03,136.99c-.75.99,12.44,17.11,14.02,18.9,15.99,18.16,37.31,33.89,61.22,39.59,26.24,6.25,59.68,3.86,74.56-21.79-5.25-10.02-14.62-18.86-23.86-25.47C90.08,122.53,40.31,121.14.03,136.99ZM357.31,126.85c-33.93,1.76-69.43,16.83-87.53,46.55,8.1,16.21,26.28,23.91,43.81,24.9,44.47,2.52,82.59-24.4,105.69-60.41-18.64-8.94-41.26-12.11-61.97-11.04ZM281.25,198.28c-9.91-4.05-16.61-13.1-21.51-22.27-13.65.92-27.45,1.73-41.19,2.23-18.44.66-36-1.12-54.41-1.73-1.51-.05-3.26-1.34-4.6,0-4.89,9.22-12.22,17.15-21.48,22.06,8.06,1.19,16.24,2.28,24.35,3.14,14.52,1.55,30.87,3.82,45.25,4.58,13.55.72,35.59-2.99,49.82-4.58,6.62-.74,13.38-1.47,19.98-2.36.87-.12,3.46-.28,3.79-1.07ZM347.11,228.62c.65-.54-1.83-2.72-2.28-3.15-6.02-5.78-14.74-13.75-21.19-18.9-1.26-1.01-2.53-2.2-4.29-2.06l-109.98,12.13-109.98-12.13c-1.47.13-3.09,1.66-4.3,2.63-6.15,4.93-13.71,11.73-19.47,17.18-.83.78-3.41,3.05-3.43,4.01l138.33,22.68,136.6-22.39ZM389.5,261.84c.22-.95-.31-1.16-.87-1.7-8.59-8.32-19.69-15.35-28.36-23.75l-2.56-.92-147.19,29.29-148.35-29.31c-1.49.13-2.75,1.45-3.98,2.36-8.66,6.41-17.93,14.85-26.05,22.06-.48.43-1.06.85-1.74.84l1.45,1.11,178.19,49.66,179.47-49.64Z"
@@ -78,85 +401,86 @@
             />
           </g>
         </svg>
-        <h1>Janus Governance</h1>
-        <p class="subtitle">Traceable governance for AI-assisted systems</p>
-        <p class="hero-cta">
-          <a class="cta-button" href="/what-is-janus.html">What is Janus &rarr;</a>
-        </p>
-      </header>
-
-      <section class="section" aria-label="Project description">
-        <p class="description intro">
-          Janus is a governance architecture for AI-assisted environments.<br />
-          Focused on evidence, auditability, human authority and deterministic reconstruction.
-        </p>
+        </div>
       </section>
 
-      <section class="section intro" aria-labelledby="janus-releases">
+      <section class="releases" aria-labelledby="janus-releases">
         <h2 id="janus-releases">Janus v0.2 releases</h2>
-        <p class="description">
-          <a href="https://github.com/Janus-Governance/janus-governance-core/releases/tag/janus-core-lite-v0.2.0">Core Lite v0.2 Stable</a> &middot;
-          <a href="https://github.com/Janus-Governance/janus-framework-stack/releases/tag/janus-framework-v0.2.0">Framework v0.2.0</a> &middot;
-          <a href="https://github.com/Janus-Governance/janus-workspace-template/releases/tag/janus-workspace-template-v0.2.0">Workspace Template v0.2.0</a>
-        </p>
-        <p class="description" style="margin-top: 12px">
-          <a href="https://docs.janusgovernance.org/roadmap.html">Project roadmap</a> &middot;
-          <a href="https://doi.org/10.5281/zenodo.25583735">Paper 4 — How an Audit Conclusion Changes in Janus (v0.21)</a>
-        </p>
+        <ul class="release-list" role="list">
+            <li><a class="release-card" href="https://github.com/Janus-Governance/janus-governance-core/releases/tag/janus-core-lite-v0.2.0">Core Lite v0.2 Stable</a></li>
+            <li><a class="release-card" href="https://github.com/Janus-Governance/janus-framework-stack/releases/tag/janus-framework-v0.2.0">Framework v0.2.0</a></li>
+            <li><a class="release-card" href="https://github.com/Janus-Governance/janus-workspace-template/releases/tag/janus-workspace-template-v0.2.0">Workspace Template v0.2.0</a></li>
+        </ul>
+        <a class="paper-link" href="https://doi.org/10.5281/zenodo.25583735">Paper 4 — How an Audit Conclusion Changes in Janus (v0.21)</a>
       </section>
 
-      <section class="section" aria-label="Explore Janus">
-        <h2>Explore Janus</h2>
-        <p class="description">Explore the components of the Janus governance architecture.</p>
-        <nav class="cards" aria-label="Explore navigation">
-
-          <a class="card" href="https://core.janusgovernance.org">
-            <div class="card-title">Normative Layer</div>
-            <div class="card-desc">Principles of the Janus governance architecture.</div>
-          </a>
-          <a class="card" href="https://framework.janusgovernance.org">
-            <div class="card-title">Framework</div>
-            <div class="card-desc">Operational layer to build and run Janus-governed systems</div>
-          </a>
-          <a class="card" href="https://runtime.janusgovernance.org">
-            <div class="card-title">Runtime</div>
-            <div class="card-desc">Reference implementation and execution model.</div>
-          </a>
-          <a class="card" href="https://rfc.janusgovernance.org">
-            <div class="card-title">Formalization Layer</div>
-            <div class="card-desc">Formal specifications of the Janus architecture.</div>
-          </a>
-          <a class="card" href="https://docs.janusgovernance.org">
-            <div class="card-title">Docs</div>
-            <div class="card-desc">Guides and technical references for using Janus.</div>
-          </a>
-          <a class="card" href="/docs/architecture/">
-            <div class="card-title">Architecture</div>
-            <div class="card-desc">Design principles and architectural positioning of the Janus governance kernel.</div>
-          </a>
-          <a class="card" href="/demos.html">
-            <div class="card-title">Validation / Evidence</div>
-            <div class="card-desc">Deterministic validation suite for Janus Core Lite.</div>
-          </a>
-          <a class="card" href="https://github.com/Janus-Governance">
-            <div class="card-title">GitHub</div>
-            <div class="card-desc">Project repositories and source code.</div>
-          </a>
-
-
-      <!-- Developer Tools block moved below main cards -->
-      
+      <section class="explore" aria-labelledby="explore-heading">
+        <h2 id="explore-heading">Explore Janus</h2>
+        <p class="explore-description">Explore the components of the Janus governance architecture.</p>
+        <nav aria-label="Explore navigation">
+          <ul class="explore-list" role="list">
+              <li>
+                <a class="explore-card" href="https://core.janusgovernance.org">
+                  <span>Normative Layer
+                    <span class="card-description">Principles of the Janus governance architecture.</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="explore-card" href="https://framework.janusgovernance.org">
+                  <span>Framework
+                    <span class="card-description">Operational layer to build and run Janus-governed systems</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="explore-card" href="https://runtime.janusgovernance.org">
+                  <span>Runtime
+                    <span class="card-description">Reference implementation and execution model.</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="explore-card" href="https://rfc.janusgovernance.org">
+                  <span>Formalization Layer
+                    <span class="card-description">Formal specifications of the Janus architecture.</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="explore-card" href="https://docs.janusgovernance.org">
+                  <span>Docs
+                    <span class="card-description">Guides and technical references for using Janus.</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="explore-card" href="/docs/architecture/">
+                  <span>Architecture
+                    <span class="card-description">Design principles and architectural positioning of the Janus governance kernel.</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="explore-card" href="/demos.html">
+                  <span>Validation / Evidence
+                    <span class="card-description">Deterministic validation suite for Janus Core Lite.</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="explore-card" href="https://github.com/Janus-Governance">
+                  <span>GitHub
+                    <span class="card-description">Project repositories and source code.</span>
+                  </span>
+                </a>
+              </li>
+          </ul>
         </nav>
       </section>
-
-
-      <div style="text-align:center; margin: 48px 0 0 0;">
-        <a href="/devtools.html" class="cta-button devtools-tag">Developer Tools</a>
-      </div>
-
-      <footer class="footer" aria-label="Footer">
-        <a href="https://github.com/Janus-Governance">Janus-Governance on GitHub</a>
-      </footer>
     </main>
+    <footer class="site-footer frame">
+      <a href="https://github.com/Janus-Governance">Janus-Governance on GitHub</a>
+    </footer>
   </body>
 </html>

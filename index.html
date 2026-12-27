@@ -29,7 +29,7 @@
 
       *, *::before, *::after { box-sizing: border-box; }
 
-      body { margin: 0; line-height: 1.55; }
+      body { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
 
       .frame {
         width: min(100% - clamp(2rem, 8vw, 8rem), 76rem);
@@ -45,19 +45,25 @@
 
       .site-header {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
         min-height: 5rem;
-        gap: 1rem;
+        column-gap: 1rem;
+        padding-block: .4rem;
         border-bottom: 1px solid var(--rule);
       }
 
-      .site-mark { display: block; width: 2.75rem; height: 2.12rem; }
+      .site-mark { display: block; flex: none; width: 2.75rem; height: 2.12rem; }
 
       .site-nav {
         display: flex;
-        gap: clamp(1rem, 3vw, 2.25rem);
+        flex-wrap: wrap;
         align-items: center;
+        justify-content: flex-end;
+        column-gap: clamp(1rem, 3vw, 2.25rem);
+        max-width: 100%;
+        min-width: 0;
+        margin-inline-start: auto;
       }
 
       .site-nav a, .site-footer a {
@@ -69,7 +75,7 @@
         text-underline-offset: .28em;
       }
 
-      .site-nav a { font-size: .875rem; white-space: nowrap; }
+      .site-nav a { font-size: .875rem; }
       .site-nav a:hover, .site-footer a:hover { color: var(--accent); }
 
       .hero {
@@ -82,10 +88,14 @@
 
       .hero h1, h2, p { margin: 0; }
 
+      .hero-copy { container-type: inline-size; }
+
       .hero h1 {
-        max-width: 8ch;
+        max-width: 6em;
         font-family: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
-        font-size: clamp(4.25rem, 7.3vw, 7.1rem);
+        font-size: clamp(3.15rem, 1.9rem + 5vw, 7.1rem);
+        /* Fit the longest word on narrow columns while keeping a rem-based floor. */
+        font-size: min(clamp(3.15rem, 1.9rem + 5vw, 7.1rem), max(1.25rem, 20cqi));
         font-weight: 400;
         letter-spacing: -.055em;
         line-height: .88;
@@ -99,6 +109,8 @@
         font-weight: 600;
         line-height: 1.2;
       }
+
+      .unbroken { white-space: nowrap; }
 
       .hero-description {
         max-width: 40ch;
@@ -222,6 +234,13 @@
         transform: rotate(45deg);
       }
 
+      .release-card::after, .paper-link::after {
+        align-self: center;
+        margin-block: 0;
+      }
+
+      .paper-link::after { flex: none; }
+
       .release-card:hover, .explore-card:hover, .paper-link:hover {
         border-color: #b17b55;
         background: var(--panel-hover);
@@ -281,14 +300,13 @@
           column-gap: 1rem;
           padding-block: clamp(2.9rem, 8vw, 4rem) 2.6rem;
         }
-        .hero h1 { font-size: clamp(3.15rem, 8.3vw, 5.3rem); }
         .hero-subtitle { margin-top: 1rem; }
       }
 
       @media (max-width: 34rem) {
         .site-header { min-height: 4.3rem; }
         .site-mark { width: 2.35rem; height: 1.8rem; }
-        .site-nav { gap: clamp(.85rem, 4.1vw, 1.3rem); }
+        .site-nav { column-gap: clamp(.85rem, 4.1vw, 1.3rem); }
         .site-nav a { font-size: .8rem; }
         .hero {
           grid-template-columns: minmax(0, 1fr);
@@ -300,7 +318,6 @@
           justify-self: end;
           width: clamp(7.25rem, 36vw, 10rem);
         }
-        .hero h1 { font-size: clamp(3.5rem, 13.1vw, 4.75rem); }
         .hero-subtitle { margin-top: 1rem; max-width: 27ch; font-size: 1.18rem; }
         .hero-description { margin-top: .8rem; }
         .hero-link { margin-top: 1.05rem; }
@@ -311,7 +328,6 @@
         .explore-card { min-height: 0; }
       }
       @media (max-width: 23rem) {
-        .hero h1 { font-size: 3.15rem; }
         .explore-list { grid-template-columns: 1fr; }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -329,9 +345,9 @@
     </header>
     <main class="frame">
       <section class="hero" aria-labelledby="site-title">
-        <div>
+        <div class="hero-copy">
           <h1 id="site-title">Janus Governance</h1>
-          <p class="hero-subtitle">Traceable governance for AI-assisted systems</p>
+          <p class="hero-subtitle">Traceable governance for <span class="unbroken">AI-assisted</span> systems</p>
           <p class="hero-description">Janus is a governance architecture for AI-assisted environments. Focused on evidence, auditability, human authority and deterministic reconstruction.</p>
           <a class="hero-link" href="/what-is-janus.html">What is Janus →</a>
         </div>
@@ -411,7 +427,7 @@
             <li><a class="release-card" href="https://github.com/Janus-Governance/janus-framework-stack/releases/tag/janus-framework-v0.2.0">Framework v0.2.0</a></li>
             <li><a class="release-card" href="https://github.com/Janus-Governance/janus-workspace-template/releases/tag/janus-workspace-template-v0.2.0">Workspace Template v0.2.0</a></li>
         </ul>
-        <a class="paper-link" href="https://doi.org/10.5281/zenodo.25583735">Paper 4 — How an Audit Conclusion Changes in Janus (v0.21)</a>
+        <a class="paper-link" href="https://doi.org/10.5281/zenodo.25583735">Paper 4 — How an Audit Conclusion Changes in Janus (v0.21 rev3)</a>
       </section>
 
       <section class="explore" aria-labelledby="explore-heading">

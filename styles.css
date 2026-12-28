@@ -133,7 +133,7 @@ a:focus-visible {
 }
 
 .cards {
-  margin-top: 34px;
+  margin: 34px auto 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -152,6 +152,24 @@ a:focus-visible {
 a.card {
   color: var(--accent);
   text-decoration: none;
+}
+
+a.card .card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+a.card .card-title::after {
+  flex: none;
+  width: .46rem;
+  height: .46rem;
+  margin-inline-end: .18rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  content: "";
+  transform: rotate(45deg);
 }
 
 .validation-note {

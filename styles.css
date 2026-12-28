@@ -151,6 +151,7 @@ a:focus-visible {
 
 a.card {
   color: var(--accent);
+  text-align: start;
   text-decoration: none;
 }
 

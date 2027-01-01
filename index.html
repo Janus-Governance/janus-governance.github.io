@@ -201,6 +201,10 @@
 
       .release-list > li, .explore-list > li { display: flex; min-width: 0; }
 
+      .release-list .release-actions { flex-direction: column; gap: .45rem; }
+      .release-actions .release-card { flex: 1; }
+      .release-actions .release-card + .release-card { min-height: 2.75rem; font-size: .85rem; }
+
       .release-card, .explore-card, .paper-link {
         border: 1px solid var(--rule);
         border-radius: .3rem;
@@ -426,7 +430,10 @@
         <h2 id="janus-releases">Janus v0.2 releases</h2>
         <ul class="release-list" role="list">
             <li><a class="release-card" href="https://github.com/Janus-Governance/janus-governance-core/releases/tag/janus-core-lite-v0.2.0">Core Lite v0.2 Stable</a></li>
-            <li><a class="release-card" href="https://github.com/Janus-Governance/janus-framework-stack/releases/tag/janus-framework-v0.2.0">Framework v0.2.0</a></li>
+            <li class="release-actions">
+              <a class="release-card" href="https://framework.janusgovernance.org/">Open Framework</a>
+              <a class="release-card" href="https://github.com/Janus-Governance/janus-framework-stack/releases/tag/janus-framework-v0.2.0">Framework v0.2.0 · Release on GitHub</a>
+            </li>
             <li><a class="release-card" href="https://github.com/Janus-Governance/janus-workspace-template/releases/tag/janus-workspace-template-v0.2.0">Workspace Template v0.2.0</a></li>
         </ul>
         <a class="paper-link" href="https://doi.org/10.5281/zenodo.25583735">Paper 4 — How an Audit Conclusion Changes in Janus (v0.21 rev3)</a>
@@ -445,7 +452,7 @@
                 </a>
               </li>
               <li>
-                <a class="explore-card" href="https://framework.janusgovernance.org">
+                <a class="explore-card" href="https://framework.janusgovernance.org/">
                   <span>Framework
                     <span class="card-description">Operational layer to build and run Janus-governed systems</span>
                   </span>

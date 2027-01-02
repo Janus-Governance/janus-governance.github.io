@@ -123,12 +123,19 @@
         line-height: 1.6;
       }
 
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .4rem 1.15rem;
+        margin-top: 1.6rem;
+      }
+
       .hero-link {
         display: inline-flex;
         align-items: center;
         min-height: 46px;
         padding: .65rem 1.05rem;
-        margin-top: 1.6rem;
         border-radius: .25rem;
         background: var(--accent);
         color: #21180f;
@@ -138,6 +145,15 @@
       }
 
       .hero-link:hover { background: var(--focus); }
+
+      .hero-site-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: .95rem;
+      }
+
+      .hero-site-link:hover { color: var(--focus); }
 
       .hero-art {
         position: relative;
@@ -200,10 +216,6 @@
       .explore-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
       .release-list > li, .explore-list > li { display: flex; min-width: 0; }
-
-      .release-list .release-actions { flex-direction: column; gap: .45rem; }
-      .release-actions .release-card { flex: 1; }
-      .release-actions .release-card + .release-card { min-height: 2.75rem; font-size: .85rem; }
 
       .release-card, .explore-card, .paper-link {
         border: 1px solid var(--rule);
@@ -326,7 +338,7 @@
         }
         .hero-subtitle { margin-top: 1rem; max-width: 27ch; font-size: 1.18rem; }
         .hero-description { margin-top: .8rem; }
-        .hero-link { margin-top: 1.05rem; }
+        .hero-actions { margin-top: 1.05rem; }
         .release-list { grid-template-columns: 1fr; gap: .45rem; }
         .release-card { min-height: 3rem; padding: .55rem .85rem; }
         .paper-link { margin-top: .5rem; }
@@ -355,7 +367,10 @@
           <h1 id="site-title">Janus Governance</h1>
           <p class="hero-subtitle">Traceable governance for <span class="unbroken">AI-assisted</span> systems</p>
           <p class="hero-description">Janus is a governance architecture for AI-assisted environments. Focused on evidence, auditability, human authority and deterministic reconstruction.</p>
-          <a class="hero-link" href="/what-is-janus.html">What is Janus →</a>
+          <div class="hero-actions">
+            <a class="hero-link" href="/what-is-janus.html">What is Janus →</a>
+            <a class="hero-site-link" href="https://framework.janusgovernance.org/">Visit Framework site</a>
+          </div>
         </div>
         <div class="hero-art">
           <svg
@@ -430,10 +445,7 @@
         <h2 id="janus-releases">Janus v0.2 releases</h2>
         <ul class="release-list" role="list">
             <li><a class="release-card" href="https://github.com/Janus-Governance/janus-governance-core/releases/tag/janus-core-lite-v0.2.0">Core Lite v0.2 Stable</a></li>
-            <li class="release-actions">
-              <a class="release-card" href="https://framework.janusgovernance.org/">Open Framework</a>
-              <a class="release-card" href="https://github.com/Janus-Governance/janus-framework-stack/releases/tag/janus-framework-v0.2.0">Framework v0.2.0 · Release on GitHub</a>
-            </li>
+            <li><a class="release-card" href="https://github.com/Janus-Governance/janus-framework-stack/releases/tag/janus-framework-v0.2.0">Framework v0.2.0 · Release on GitHub</a></li>
             <li><a class="release-card" href="https://github.com/Janus-Governance/janus-workspace-template/releases/tag/janus-workspace-template-v0.2.0">Workspace Template v0.2.0</a></li>
         </ul>
         <a class="paper-link" href="https://doi.org/10.5281/zenodo.25583735">Paper 4 — How an Audit Conclusion Changes in Janus (v0.21 rev3)</a>

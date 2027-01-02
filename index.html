@@ -29,7 +29,7 @@
 
       *, *::before, *::after { box-sizing: border-box; }
 
-      body { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+      body { margin: 0; line-height: 1.55; }
 
       .frame {
         width: min(100% - clamp(2rem, 8vw, 8rem), 76rem);
@@ -192,7 +192,10 @@
         filter: drop-shadow(0 .85rem 1rem #100c0880);
       }
 
-      .releases, .explore { border-top: 1px solid var(--rule); }
+      .releases, .explore {
+        border-top: 1px solid var(--rule);
+        container-type: inline-size;
+      }
 
       .releases { padding-block: 1.45rem 1.35rem; }
       .explore { padding-block: 2.4rem 2.75rem; }
@@ -308,8 +311,17 @@
         font-size: .88rem;
       }
 
-      @media (max-width: 54rem) {
+      /* Let the cards reflow as the available width per unit of text shrinks. */
+      @container (max-width: 52rem) {
         .explore-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @container (max-width: 35rem) {
+        .release-list { grid-template-columns: 1fr; }
+      }
+
+      @container (max-width: 24rem) {
+        .explore-list { grid-template-columns: 1fr; }
       }
 
       @media (max-width: 46rem) {
@@ -339,14 +351,13 @@
         .hero-subtitle { margin-top: 1rem; max-width: 27ch; font-size: 1.18rem; }
         .hero-description { margin-top: .8rem; }
         .hero-actions { margin-top: 1.05rem; }
-        .release-list { grid-template-columns: 1fr; gap: .45rem; }
+        .release-list { gap: .45rem; }
+        .release-card, .explore-card, .paper-link { column-gap: clamp(.45rem, 3vw, .8rem); }
+        .release-card, .explore-card, .paper-link { padding-inline: clamp(.6rem, 4vw, .85rem); }
         .release-card { min-height: 3rem; padding: .55rem .85rem; }
         .paper-link { margin-top: .5rem; }
         .explore { padding-block: 1.75rem 2rem; }
         .explore-card { min-height: 0; }
-      }
-      @media (max-width: 23rem) {
-        .explore-list { grid-template-columns: 1fr; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { transition: none; }
